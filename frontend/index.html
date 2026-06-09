@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autonomous Parking Simulator</title>
+    <link rel="stylesheet" href="/static/style.css?v=20260424">
+</head>
+<body>
+
+    <div class="app-shell">
+
+        <!-- 🔵 TOP CONTROL BAR -->
+        <header class="top-bar">
+
+            <div class="control-group">
+                <label for="parking-type">Type</label>
+                <select id="parking-type">
+                    <option value="parallel">Parallel</option>
+                    <option value="perpendicular">Perpendicular</option>
+                    <option value="angled">Angled</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="parking-mode">Mode</label>
+                <select id="parking-mode">
+                    <option value="forward">Forward</option>
+                    <option value="reverse">Reverse</option>
+                </select>
+            </div>
+
+            <div class="button-group">
+                <button id="start-button" disabled>Start</button>
+                <button id="reset-button" disabled>Reset</button>
+            </div>
+
+            <div class="status-group">
+                <div class="status-line">
+                    <span>Status</span>
+                    <strong id="status-text">Connecting...</strong>
+                </div>
+                <div class="status-line">
+                    <span>Backend</span>
+                    <strong id="backend-text">Offline</strong>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- 🔵 MAIN DASHBOARD -->
+        <section class="dashboard">
+
+            <!-- LEFT PANEL -->
+            <aside class="status-panel">
+                <div class="panel-title">Simulation Status</div>
+
+                <div class="panel-row"><span>Phase</span> <strong id="phase-text">Idle</strong></div>
+                <div class="panel-row"><span>Slot</span> <strong id="selected-slot">None</strong></div>
+                <div class="panel-row"><span>Gear</span> <strong id="gear-value">N</strong></div>
+                <div class="panel-row"><span>Parking Check</span> <strong id="parking-check">Waiting</strong></div>
+                <div class="panel-row"><span>Waypoints</span> <strong id="waypoint-progress">0 / 0</strong></div>
+                <div class="panel-row"><span>Path Points</span> <strong id="path-length">0</strong></div>
+                <div class="panel-row"><span>Speed</span> <strong id="speed-value">0.00</strong></div>
+                <div class="panel-row"><span>Steering</span> <strong id="steering-value">0.00</strong></div>
+            </aside>
+
+            <!-- CANVAS -->
+            <div class="canvas-panel">
+                <canvas id="parking-canvas" width="900" height="560"></canvas>
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- JS FILES -->
+    <script src="/static/canvas.js?v=20260424"></script>
+    <script src="/static/script.js?v=20260424"></script>
+
+</body>
+</html>
